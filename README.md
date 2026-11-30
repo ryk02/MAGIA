@@ -31,8 +31,6 @@ The following *optional* parameters can be specified:
 
 `gui`: **0**|**1** (**Default**: 0). 0 simulation without GUI; 1 simulation with GUI.
 
-`core`: **CV32E40PX** (**Default**: CV32E40PX). Core of the tile and of the PULP cluster, the only one supported.
-
 `fsync`: **0**|**1** (**Default**: 0). 1 builds the FractalSync network (`MAGIA_FSYNC`).
 
 `atomics`: **0**|**1** (**Default**: 1). 1 gives the control core the RV32A atomics (`MAGIA_ATOMICS`) and compiles the software with `-march=...a...`; the PULP cluster cores never have them.
@@ -55,19 +53,19 @@ make bender
 Remember to export the bender binary to your `PATH` variable.
 **4)** Clone the *dependencies* and generate the *compilation script* (`MAGIA` folder):
 ```bash
-make vsim-scripts > vsim-scripts.log <mesh_dv> <core>
+make vsim-scripts > vsim-scripts.log <mesh_dv>
 ```
 **5)** *Build* the hardware (`MAGIA` folder):
 ```bash
-make build-hw > build-hw.log <mesh_dv> <fast_sim> <core>
+make build-hw > build-hw.log <mesh_dv> <fast_sim>
 ```
 **6)** *Compile* the test code (`MAGIA` folder):
 ```bash
-make all <test> <mesh_dv> <core>
+make all <test> <mesh_dv>
 ```
 **7)** *Run* test (`MAGIA` folder):
 ```bash
-make run <test> <gui> <mesh_dv> <fast_sim> <core>
+make run <test> <gui> <mesh_dv> <fast_sim>
 ```
 
 **Full example**:
@@ -97,7 +95,7 @@ targets, its own build directory, `verilator/build`, and needs no
 - `mesh_dv=0` builds the standalone tile (`magia_tile_tb`).
 
 `verilator/build` holds one model at a time, whatever the options: `config.stamp` in it says which
-(`top`, `mesh_dv`, `core`, defines), and building the other testbench replaces the model.
+(`top`, `mesh_dv`, defines), and building the other testbench replaces the model.
 
 The following *optional* parameters can be specified:
 
@@ -113,22 +111,22 @@ the note below before changing it.
 
 **1)** *Build* the model (`MAGIA` folder):
 ```bash
-make verilate core=CV32E40PX mesh_dv=1 VERILATOR_JOBS=16
+make verilate mesh_dv=1 VERILATOR_JOBS=16
 ```
 **2)** *Compile and run* a test (`MAGIA` folder):
 ```bash
-make verilate-run core=CV32E40PX mesh_dv=1 test=inter_l1_test
+make verilate-run mesh_dv=1 test=inter_l1_test
 ```
 Step **1** is *required at least once*: `verilate-run` compiles the test but
-never the model — it runs the model already built for that `mesh_dv` and
-`core`, and errors out if there is none.
+never the model — it runs the model already built for that `mesh_dv`,
+and errors out if there is none.
 **After changing the RTL, re-run `make verilate` yourself**, or you will keep simulating the old model.
 
 **Full example**:
 ```bash
 source setup_env.sh
-make verilate core=CV32E40PX mesh_dv=1 VERILATOR_JOBS=16
-make verilate-run core=CV32E40PX mesh_dv=1 test=inter_l1_test
+make verilate mesh_dv=1 VERILATOR_JOBS=16
+make verilate-run mesh_dv=1 test=inter_l1_test
 ```
 
 Other targets: `verilate-gen` (code generation only), `verilate-build` (native
@@ -141,8 +139,8 @@ tile library instead of inlining it), and `clean-verilate`.
 tests as the Questa flow (`make run mesh_dv=0`):
 
 ```bash
-make verilate core=CV32E40PX mesh_dv=0 VERILATOR_JOBS=16
-make verilate-run core=CV32E40PX mesh_dv=0 test=hello_world
+make verilate mesh_dv=0 VERILATOR_JOBS=16
+make verilate-run mesh_dv=0 test=hello_world
 ```
 
 #### Waveforms (FST)
@@ -152,7 +150,7 @@ to capture a waveform. Dumping is off until a run asks for it, and a run that
 does not ask pays nothing beyond a larger binary:
 
 ```bash
-make verilate-run core=CV32E40PX mesh_dv=1 test=inter_l1_test VERILATOR_FST=dump.fst
+make verilate-run mesh_dv=1 test=inter_l1_test VERILATOR_FST=dump.fst
 ```
 
 The file is written in the test's build directory. Waveforms include the
@@ -166,8 +164,8 @@ the FST, so an interrupted run leaves a waveform you can open.
 `VERILATOR_THREADS=8` runs the model on 8 threads:
 
 ```bash
-make verilate core=CV32E40PX mesh_dv=1 VERILATOR_JOBS=16 VERILATOR_THREADS=8
-make verilate-run core=CV32E40PX mesh_dv=1 test=inter_l1_test
+make verilate mesh_dv=1 VERILATOR_JOBS=16 VERILATOR_THREADS=8
+make verilate-run mesh_dv=1 test=inter_l1_test
 ```
 
 `VERILATOR_THREADS` is compiled *into* the model, so it belongs on `verilate`
@@ -372,10 +370,10 @@ Cluster task sources live under `sw/tests/<test>/pulp_task/`. A test directory c
 ## 🧪Local testing
 The [`run_regression.py`](scripts/run_regression.py) Python script builds the hardware and software and runs the tests listed in [`tests.yml`](sw/tests/tests.yml), for Questa and Verilator. It is invoked from the main directory of this repository:
 ```sh
-scripts/run_regression.py --sim questa --core CV32E40PX --fsync on --test general/hello_mesh   # one test
-scripts/run_regression.py --sim all --core all --fsync all --test all                         # everything
-scripts/run_regression.py --sim all --core all --fsync all --test all --list                  # plan only
-scripts/run_regression.py --sim verilator --core CV32E40PX --fsync on --atomics on --test nsync # atomics tests
+scripts/run_regression.py --sim questa --fsync on --test general/hello_mesh      # one test
+scripts/run_regression.py --sim all --fsync all --test all                       # everything
+scripts/run_regression.py --sim all --fsync all --test all --list                # plan only
+scripts/run_regression.py --sim verilator --fsync on --atomics on --test nsync   # atomics tests
 ```
 
 `scripts/run_regression.py -h` lists every option.

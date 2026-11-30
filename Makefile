@@ -21,7 +21,6 @@
 
 # Paths to folders
 ROOT_DIR       := $(abspath $(dir $(lastword $(MAKEFILE_LIST))))
-core           ?= CV32E40PX
 
 MAGIA_DIR  ?= $(shell pwd)
 
@@ -118,7 +117,8 @@ ifeq ($(debug),1)
 	FLAGS += -DDEBUG
 endif
 
-FLAGS += -D$(core)
+# Selects the Xcv paths of sw/utils, such as cv.elw in event_unit_utils.h
+FLAGS += -DCV32E40PX
 
 
 # Include directories
@@ -214,7 +214,7 @@ spatz-header:
 pulp-header:
 	@if [ -n "$(PULP_TASKS)" ]; then \
 		echo "[PULP] Auto-detected tasks: $(PULP_TASKS)"; \
-		$(MAKE) -C $(PULP_SW_DIR) TEST_NAME=$(TEST_NAME) task="$(PULP_TASKS)" PULP_TASK_DIR=$(ROOT_DIR)/$(PULP_TASK_DIR_PATH) core=$(core) zfinx=$(cluster_zfinx) all; \
+		$(MAKE) -C $(PULP_SW_DIR) TEST_NAME=$(TEST_NAME) task="$(PULP_TASKS)" PULP_TASK_DIR=$(ROOT_DIR)/$(PULP_TASK_DIR_PATH) zfinx=$(cluster_zfinx) all; \
 	else \
 		echo "[PULP] No pulp_task/ directory — skipping PULP cluster compilation"; \
 	fi
@@ -339,10 +339,6 @@ include bender_sim.mk
 include bender_synth.mk
 include bender_profile.mk
 
-ifneq ($(core), CV32E40PX)
-  $(error Detected unsupported core, must be CV32E40PX)
-endif
-
 bender_defs += -D ZFINX_CTRL=$(zfinx)
 bender_defs += -D ZFINX_CLUSTER=$(cluster_zfinx)
 
@@ -359,7 +355,6 @@ endif
 bender_targs += -t rtl
 bender_targs += -t test
 bender_targs += -t cv32e40px_include_tracer
-bender_targs += $(bender_excl)
 
 
 # Targets needed to avoid error even though the module is not used

@@ -229,7 +229,6 @@ $(VERILATOR_BUILD_DIR)/.config-check: | $(VERILATOR_BUILD_DIR)
 	  echo "bender_version=$$($(BENDER) --version 2>/dev/null)"; \
 	  echo "top=$(VERILATOR_TOP)"; \
 	  echo "mesh_dv=$(mesh_dv)"; \
-	  echo "core=$(core)"; \
 	  echo "bender_targets=$(VERILATOR_BENDER_TARGS)"; \
 	  echo "bender_defines=$(bender_defs)"; \
 	  echo "trace_structs=$(VERILATOR_TRACE_STRUCTS)"; \
@@ -240,7 +239,6 @@ $(VERILATOR_BUILD_DIR)/.config-check: | $(VERILATOR_BUILD_DIR)
 	  echo "ldflags=$(LDFLAGS)"; \
 	  echo "cxx_path=$$(command -v $(CXX) 2>/dev/null || echo $(CXX))"; \
 	  echo "cxx_version=$$($(CXX) --version 2>/dev/null | head -1)"; \
-	  echo "objcache=$$(if [ -n "$$OBJCACHE" ]; then printf '%s' "$$OBJCACHE"; else command -v ccache 2>/dev/null || echo none; fi)"; \
 	  echo "dpi=$(VERILATOR_DPI)"; \
 	  echo "verilator_args=$(VERILATOR_ARGS)$(if $(filter 1,$(VERILATOR_HIER)), --hierarchical)"; \
 	  echo "control_sha256=$$(sha256sum $(VERILATOR_CONTROL) | cut -d' ' -f1)"; \
@@ -327,8 +325,9 @@ $(VERILATOR_BIN): $(VERILATOR_CODEGEN_STAMP) $(VERILATOR_MAIN)
 	    ! -name '*__ver.d' ! -name '*__hierVer.d' -delete; \
 	fi; \
 	printf '%s\n' "$$mode" > $(VERILATOR_TRACE_MODE)
+	# No ccache: with Verilator's precompiled headers ccache 3.7 returned stale objects that broke the model
 	{ $(if $(VERILATOR_TIME),$(VERILATOR_TIME) -v -o $(VERILATOR_BUILD_DIR)/build.time.log,) \
-		$(MAKE) -C $(VERILATOR_OBJ_DIR) -f $(notdir $(VERILATOR_GEN_MK)) -j $(VERILATOR_JOBS); \
+		$(MAKE) -C $(VERILATOR_OBJ_DIR) -f $(notdir $(VERILATOR_GEN_MK)) -j $(VERILATOR_JOBS) OBJCACHE=; \
 		echo $$? > $(VERILATOR_BUILD_DIR)/.build.status; } 2>&1 \
 		| tee $(VERILATOR_BUILD_LOG); \
 		exit $$(cat $(VERILATOR_BUILD_DIR)/.build.status)
@@ -365,7 +364,7 @@ endif
 verilate-run: all
 	@test -x $(VERILATOR_BIN) || { \
 	  echo "error: no Verilator model at $(VERILATOR_BIN)" >&2; \
-	  echo "       build it first: make verilate core=$(core) mesh_dv=$(mesh_dv)" >&2; \
+	  echo "       build it first: make verilate mesh_dv=$(mesh_dv)" >&2; \
 	  exit 1; }
 	$(sim-traces-setup)
 	@cd $(TEST_BUILD_DIR) && set -o pipefail && \

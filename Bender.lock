@@ -81,7 +81,7 @@ packages:
     - fpnew
     - tech_cells_generic
   cv32e40px:
-    revision: 96c5d976d1a30e404747045913f0cd82467ddf75
+    revision: 6ce7dca8688b9d6f88bcd81472ef1df329e4f96a
     version: null
     source:
       Git: https://github.com/FondazioneChipsIT/cv32e40px.git

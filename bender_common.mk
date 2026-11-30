@@ -16,10 +16,6 @@
 
 common_targs += -t cv32e40px_exclude_tracer
 
-# Only RedMulE's manifest depends on these cores, nothing in MAGIA instantiates them
-bender_excl  := -e cv32e40p -e cv32e40x
-common_targs += $(bender_excl)
-
 #ifeq ($(REDMULE_COMPLEX),1)
 #	common_targs += -t redmule_complex
 #else

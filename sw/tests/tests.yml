@@ -21,7 +21,6 @@
 # Top-level keys are the folders of sw/tests/ (`general` is sw/tests/ itself); each test is named
 # as `make test=` expects it. Fields:
 #   testbench  mesh or tile
-#   cores      control cores the test runs on (default: all)
 #   sims       simulators the test runs on: questa, verilator
 #   requires   defines the build must have (MAGIA_FSYNC: FractalSync on, MAGIA_ATOMICS: atomics=1)
 #   fast_sim   false builds the HW without the fast optimization (default true)

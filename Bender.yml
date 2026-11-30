@@ -26,7 +26,7 @@ package:
 
 dependencies:
   redmule           : { git: "https://github.com/pulp-platform/redmule.git"           , version: 2.2.4                                }
-  cv32e40px         : { git: "https://github.com/FondazioneChipsIT/cv32e40px.git"     , rev: 96c5d976d1a30e404747045913f0cd82467ddf75 } # branch: lb/magia_cv32e40px
+  cv32e40px         : { git: "https://github.com/FondazioneChipsIT/cv32e40px.git"     , rev: 6ce7dca8688b9d6f88bcd81472ef1df329e4f96a } # branch: lb/magia_cv32e40px
   spatz             : { git: "https://github.com/pulp-platform/spatz.git"             , rev: 3228a9077cb33b4ee235029e8fcace52ed327334 } # branch: lb/magia-spatz_cc
   idma              : { git: "https://github.com/FondazioneChipsIT/iDMA.git"          , rev: 26ac2cd1c535851b14c9c508762203a180961cad } # branch: cc/mcast_magia
   hwpe-stream       : { git: "https://github.com/pulp-platform/hwpe-stream.git"       , version: 1.6                                  }
