@@ -26,7 +26,7 @@ package:
 
 dependencies:
   redmule           : { git: "https://github.com/pulp-platform/redmule.git"           , version: 2.2.4                                }
-  cv32e40px         : { git: "https://github.com/FondazioneChipsIT/cv32e40px.git"     , rev: 6ce7dca8688b9d6f88bcd81472ef1df329e4f96a } # branch: lb/magia_cv32e40px
+  cv32e40px         : { git: "https://github.com/ryk02/cv32e40px.git"                 , rev: 6915b9a62e59e0b477ea584c4db366af5a385175 } # branch: main
   spatz             : { git: "https://github.com/pulp-platform/spatz.git"             , rev: 3228a9077cb33b4ee235029e8fcace52ed327334 } # branch: lb/magia-spatz_cc
   idma              : { git: "https://github.com/FondazioneChipsIT/iDMA.git"          , rev: 26ac2cd1c535851b14c9c508762203a180961cad } # branch: cc/mcast_magia
   hwpe-stream       : { git: "https://github.com/pulp-platform/hwpe-stream.git"       , version: 1.6                                  }
@@ -34,7 +34,7 @@ dependencies:
   hci               : { git: "https://github.com/pulp-platform/hci.git"               , version: 2.6.3                                }
   cluster_icache    : { git: "https://github.com/pulp-platform/cluster_icache.git"    , version: 0.2.0                                }
   fpnew             : { git: "https://github.com/pulp-platform/cvfpu.git"             , rev: "pulp-v0.1.3"                            }
-  obi               : { git: "https://github.com/pulp-platform/obi.git"               , rev: 528dc65303d5ffb02fbc254324c6b53eac0dd6e5 } # branch: lb/fix_atop_resolver                       
+  obi               : { git: "https://github.com/ryk02/obi.git"                       , rev: 6923804c682a97b69a77d8bdf7268431b8a1e18d } # branch: main                       
   axi               : { git: "https://github.com/pulp-platform/axi.git"               , version: 0.39.5                               }
   register_interface: { git: "https://github.com/pulp-platform/register_interface.git", version: 0.4.7                                }
   axi_obi           : { git: "https://github.com/pulp-platform/axi_obi.git"           , rev: 3f29bd67369a093cf5be4ea3fdac3c6c216424cc } # branch: vi/magia

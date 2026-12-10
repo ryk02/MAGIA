@@ -81,10 +81,10 @@ packages:
     - fpnew
     - tech_cells_generic
   cv32e40px:
-    revision: 6ce7dca8688b9d6f88bcd81472ef1df329e4f96a
+    revision: 6915b9a62e59e0b477ea584c4db366af5a385175
     version: null
     source:
-      Git: https://github.com/FondazioneChipsIT/cv32e40px.git
+      Git: https://github.com/ryk02/cv32e40px.git
     dependencies:
     - common_cells
     - fpnew
@@ -187,10 +187,10 @@ packages:
       Git: https://github.com/pulp-platform/L2_tcdm_hybrid_interco.git
     dependencies: []
   obi:
-    revision: 528dc65303d5ffb02fbc254324c6b53eac0dd6e5
+    revision: 6923804c682a97b69a77d8bdf7268431b8a1e18d
     version: null
     source:
-      Git: https://github.com/pulp-platform/obi.git
+      Git: https://github.com/ryk02/obi.git
     dependencies:
     - common_cells
     - common_verification

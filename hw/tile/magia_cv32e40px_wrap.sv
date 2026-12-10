@@ -25,7 +25,7 @@ module magia_cv32e40px_wrap #(
   parameter int unsigned FPU_ADDMUL_LAT   = 0,     // Cycles
   parameter int unsigned FPU_OTHERS_LAT   = 0,     // Cycles
   parameter bit          ZFINX            = 1'b0,
-  parameter bit          A_EXTENSION      = 1'b0,
+  parameter bit          A_EXTENSION      = 1'b1,  // use cv32e40px with RV32A implemented
   parameter int unsigned NUM_MHPMCOUNTERS = 1
 )(
   input  logic        clk_i,
